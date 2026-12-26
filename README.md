@@ -5,7 +5,7 @@ A challenge mod for the **Civilization stage** of *Spore*. It takes away the pla
 the AI nations untouched. Every rule is a separate switch in the game's own settings window, and all mod texts follow
 the game language in all 23 Spore locales.
 
-Current version: **1.1.3**. Download `CivChallenge.sporemod` from the [Releases](../../releases) page.
+Current version: **1.1.5**. Download `CivChallenge.sporemod` from the [Releases](../../releases) page.
 
 ## Rules
 
@@ -79,10 +79,21 @@ tables, and every string was measured with the game's own fonts to fit its place
 
 ## Game versions
 
-Civ Challenge runs on Windows and on Linux (Wine, Proton) with Spore Galactic Adventures from the EA app or Origin
-(the `SporeApp_ModAPIFix.exe` that the Launcher Kit sets up), from GOG and from Steam (the October 2024
-`SporeApp.exe`). Before it hooks anything, the mod compares the game's code at the 37 places it hooks or depends on
-most with the bytes it expects; on any other game build it changes nothing and shows its usual message.
+Civ Challenge supports version 3.1.0.29 (October 2024) of *Spore Galactic Adventures*, whichever store it comes from:
+
+- **GOG**: the `SporeApp.exe` of the current GOG download. It is the same file as the `SporeApp_ModAPIFix.exe` below
+  (SHA-256 `dc04aee5a3debc3f1ad4c1a937460e99a29b9bd3bc285008be83615dd5e59a37`), so everything checked with one holds
+  for the other.
+- **EA app and Origin**: `SporeApp_ModAPIFix.exe`, which the ModAPI Launcher Kit runs in place of the game's own
+  executable.
+- **Steam**: `SporeApp.exe`, the same game build with a section of Steam's protection on top.
+
+The older version 3.1.0.22 (March 2017) from GOG or Steam is not supported: update the game first. Neither is the disc
+version. **Spore ModAPI Easy Uninstaller** shows the version of your copy in its bottom left corner.
+
+It runs on Windows and on Linux (Wine, Proton). Before it hooks anything, the mod compares the game's code at the 37
+places it hooks or depends on most with the bytes it expects; on any other game build it changes nothing and shows its
+usual message.
 
 Windows usually loads the game at a different address on each start (ASLR), and the loader then adjusts every
 absolute address inside the game's code. Since 1.1.3 the mod takes these adjustments back out before it compares the

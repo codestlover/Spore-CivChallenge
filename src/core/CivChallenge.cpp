@@ -931,8 +931,9 @@ struct NativeCheck {
 
 #include "core/Hooks.hpp"
 
-// Steam's SporeApp.exe is the same link as SporeApp_ModAPIFix.exe with SteamStub's .bind section on top; the stub
-// decrypts the code before mods load, so the byte checks below decide whether the code is the expected one.
+// GOG's SporeApp.exe is the same file as the Launcher Kit's SporeApp_ModAPIFix.exe, version 3.1.0.29 (October 2024).
+// Steam's is the same link with SteamStub's .bind section on top; the stub decrypts the code before mods load, so the
+// byte checks below decide whether the code is the expected one.
 constexpr unsigned SteamImageSize = 26443776;
 
 unsigned HostSize(uintptr_t base) {
